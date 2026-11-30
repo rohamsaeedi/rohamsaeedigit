@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رهام سعیدی | Roham Saeedi</title>
-<link rel="icon" type="image/png" sizes="512x512" href="Favicon.png">
-<link rel="shortcut icon" href="Favicon.png">
-<link rel="apple-touch-icon" href="Favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="shortcut icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <meta name="description" content="Roham Saeedi — English language educator, literary scholar, writer, and podcast producer. Philosophical reflections, Ink and Immortality, and bilingual Islamic world studies podcasts.">
 <meta name="author" content="Roham Saeedi">
 <meta property="og:type" content="website">
@@ -18,8 +18,7 @@
 <meta name="twitter:image" content="roham-seal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --indigo:#23085A;
@@ -85,40 +84,26 @@
 
   /* NAV */
   .site-nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
     padding:20px 24px;
-    background:transparent; border-bottom:1px solid transparent;
-    transition:background 0.3s ease, border-color 0.3s ease;
-  }
-  .site-nav.scrolled{
-    background:rgba(255,255,255,0.68);
-    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    -webkit-mask-image:linear-gradient(to bottom, black 60%, transparent 100%);
-    mask-image:linear-gradient(to bottom, black 60%, transparent 100%);
-    border-bottom:none;
+    border-bottom:1px solid var(--border);
   }
   .site-nav .inner{
     max-width:1080px; margin:0 auto; width:100%;
     display:flex; align-items:center; justify-content:space-between;
   }
   .brand{
-    font-family:'Archivo', sans-serif; font-weight:800; font-size:1.15rem; color:#fff;
-    transition:color 0.3s ease;
+    font-family:'Archivo', sans-serif; font-weight:800; font-size:1.15rem; color:var(--indigo);
   }
-  .site-nav.scrolled .brand{ color:var(--indigo); }
   html[lang="fa"] .brand, body.show-fa .brand{ font-family:'Vazirmatn', sans-serif; font-weight:700; }
   .nav-links{ display:flex; align-items:center; gap:26px; }
-  .nav-links a{ font-size:0.92rem; font-weight:500; color:#fff; position:relative; padding-bottom:4px; transition:color 0.3s ease; }
-  .site-nav.scrolled .nav-links a{ color:var(--ink); }
+  .nav-links a{ font-size:0.92rem; font-weight:500; color:var(--ink); position:relative; padding-bottom:4px; }
   .nav-links a::after{
-    content:""; position:absolute; inset-inline-start:0; inset-inline-end:100%; bottom:0; height:2px;
-    background:var(--gold); transition:inset-inline-end 0.25s ease;
+    content:""; position:absolute; left:0; right:100%; bottom:0; height:2px;
+    background:var(--indigo); transition:right 0.25s ease;
   }
-  .site-nav.scrolled .nav-links a::after{ background:var(--indigo); }
-  .nav-links a:hover::after{ inset-inline-end:0; }
-  .nav-links a:hover{ color:var(--gold); }
-  .site-nav.scrolled .nav-links a:hover{ color:var(--indigo); }
+  .nav-links a:hover::after{ right:0; }
+  .nav-links a:hover{ color:var(--indigo); }
   @media (max-width:760px){ .nav-links a.hide-mobile{ display:none; } }
   #lang-toggle{
     font-family:'Inter', sans-serif; font-size:0.85rem; font-weight:600;
@@ -129,16 +114,13 @@
 
   /* HERO */
   .hero{
+    padding:88px 0 0;
     position:relative;
     overflow:hidden;
-    min-height:640px;
-    display:flex;
-    align-items:flex-end;
   }
   .hero .inner{
-    display:block; text-align:start; position:relative; z-index:2;
-    padding:150px 24px 100px;
-    width:100%;
+    display:block; text-align:left; position:relative; z-index:2;
+    padding-bottom:44px;
   }
   .hero h1{
     font-size:clamp(2.3rem, 4.6vw, 3.4rem);
@@ -148,22 +130,20 @@
   }
   .hero h1 .hline{
     display:block;
-    background:linear-gradient(90deg, #fff 0%, var(--gold) 100%);
+    background:linear-gradient(90deg, var(--indigo) 0%, var(--gold) 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .hero .lede{ font-size:1.08rem; color:rgba(255,255,255,0.82); margin-bottom:28px; max-width:480px; }
-  .tag-on-photo{ background:rgba(255,255,255,0.14); color:#fff; backdrop-filter:blur(6px); }
+  .hero .lede{ font-size:1.08rem; color:var(--muted); margin-bottom:28px; max-width:480px; }
   .cta-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
   .cta-btn{
     display:inline-block; background:var(--indigo); color:#fff;
     font-weight:600; font-size:0.95rem; padding:13px 26px; border-radius:8px;
-    transition:background 0.2s ease, transform 0.2s ease;
-    box-shadow:0 6px 18px rgba(0,0,0,0.16);
+    transition:background 0.2s ease;
   }
-  .cta-btn:hover{ background:var(--indigo-deep); transform:translateY(-1px); }
+  .cta-btn:hover{ background:var(--indigo-deep); }
 
-  .wave-pulse{ display:inline-flex; align-items:center; gap:3px; height:24px; opacity:0.75; }
-  .wave-pulse span{ width:3px; background:var(--gold); border-radius:2px; display:block; }
+  .wave-pulse{ display:inline-flex; align-items:center; gap:3px; height:24px; opacity:0.55; }
+  .wave-pulse span{ width:3px; background:var(--indigo); border-radius:2px; display:block; }
   .wave-pulse span:nth-child(1){ height:8px; }
   .wave-pulse span:nth-child(2){ height:16px; }
   .wave-pulse span:nth-child(3){ height:22px; }
@@ -180,7 +160,7 @@
   @keyframes wavePulse{ 0%, 100%{ transform:scaleY(0.45); } 50%{ transform:scaleY(1); } }
 
   .hero-media{
-    position:absolute; inset:0; z-index:1;
+    position:relative; width:100%; height:52vh; min-height:320px; max-height:520px;
     overflow:hidden;
   }
   .hero-media img{
@@ -188,25 +168,10 @@
   }
   .hero-media::after{
     content:""; position:absolute; inset:0;
-    background:linear-gradient(to bottom,
-      rgba(8,5,20,0.5) 0%,
-      rgba(8,5,20,0.28) 30%,
-      rgba(8,5,20,0.4) 65%,
-      var(--indigo) 100%);
+    background:linear-gradient(to bottom, transparent 55%, var(--indigo) 100%);
   }
   @media (max-width:820px){
-    .hero{ min-height:640px; }
-    .hero .inner{
-      text-align:start; padding:0 20px 60px;
-      position:absolute; inset-inline:0; bottom:0;
-    }
-    .hero .inner::before{
-      content:"";
-      position:absolute; inset:-24px -20px -60px;
-      background:linear-gradient(to bottom, transparent 0%, rgba(8,5,20,0.55) 22%, rgba(8,5,20,0.78) 100%);
-      z-index:-1; border-radius:20px 20px 0 0;
-    }
-    .hero-media{ position:absolute; inset:0; }
+    .hero .inner{ text-align:left; }
   }
 
   @media (prefers-reduced-motion: no-preference){
@@ -220,47 +185,17 @@
   @keyframes lineIn{ to{ opacity:1; transform:translateY(0); } }
 
   /* STATS */
-  .stats-bar{ background:var(--indigo); padding:44px 0 40px; }
-  .stats-eyebrow{
-    text-align:center; font-size:0.78rem; font-weight:600; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--gold); margin-bottom:28px;
+  .stats-bar{ background:var(--indigo); padding:26px 0; }
+  .stats-bar .inner{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center;
   }
-  body.show-fa .stats-eyebrow{ letter-spacing:0; }
-  .stats-row{
-    display:flex; justify-content:center; align-items:stretch; gap:0;
-    margin-bottom:36px; flex-wrap:wrap;
-  }
-  .stat-coll{
-    flex:1; min-width:140px; text-align:center; padding:0 28px;
-    border-inline-start:1px solid rgba(255,255,255,0.15);
-  }
-  .stat-coll:first-child{ border-inline-start:none; }
-  @media (max-width:640px){
-    .stat-coll{ border-inline-start:none; border-top:1px solid rgba(255,255,255,0.15); padding:20px 10px 0; }
-    .stat-coll:first-child{ border-top:none; padding-top:0; }
-    .stats-row{ flex-direction:column; gap:4px; }
-  }
-  .stat-coll-name{
-    font-family:'Archivo', sans-serif; font-weight:700; font-size:0.98rem;
-    color:#fff; margin-bottom:10px; line-height:1.3;
-  }
-  html[lang="fa"] .stat-coll-name, body.show-fa .stat-coll-name{ font-family:'Vazirmatn', sans-serif; }
-  .stat-mini-num{
-    font-family:'Archivo', sans-serif; font-weight:800; color:var(--gold);
-    font-size:clamp(1.9rem, 4vw, 2.6rem); line-height:1;
-  }
-  html[lang="fa"] .stat-mini-num, body.show-fa .stat-mini-num{ font-family:'Vazirmatn', sans-serif; }
-  .stat-coll-label{ font-size:0.76rem; color:rgba(255,255,255,0.6); margin-top:4px; }
-
-  .stats-total{
-    text-align:center; padding-top:32px; border-top:1px solid rgba(255,255,255,0.18);
-  }
+  @media (max-width:600px){ .stats-bar .inner{ grid-template-columns:1fr; gap:20px; } }
   .stat-num{
     font-family:'Archivo', sans-serif; font-weight:800; color:#fff;
-    font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1;
+    font-size:clamp(2.6rem, 6vw, 5rem); line-height:1;
   }
   html[lang="fa"] .stat-num, body.show-fa .stat-num{ font-family:'Vazirmatn', sans-serif; }
-  .stat-label{ font-size:0.85rem; font-weight:400; color:rgba(255,255,255,0.75); margin-top:8px; }
+  .stat-label{ font-size:0.8rem; font-weight:400; color:rgba(255,255,255,0.7); margin-top:6px; }
 
   /* SECTION HEAD */
   section{ padding:64px 0; }
@@ -277,42 +212,17 @@
     background:#fff; display:flex; flex-direction:column;
     transition:border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .coll-card:hover{ border-color:var(--indigo); box-shadow:0 6px 18px rgba(35,8,90,0.07); }
-  .coll-grid .coll-card:nth-child(1){ transition-delay:0s; }
-  .coll-grid .coll-card:nth-child(2){ transition-delay:0.1s; }
-  .coll-grid .coll-card:nth-child(3){ transition-delay:0.2s; }
+  .coll-card:hover{ border-color:var(--indigo); box-shadow:0 8px 24px rgba(35,8,90,0.1); }
   .coll-cover{
-    aspect-ratio:4/3; position:relative; overflow:hidden;
-    background-size:cover; background-position:center;
+    height:120px; display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo', sans-serif; font-weight:800; font-size:2.2rem; color:#fff;
   }
-  .coll-cover::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(to bottom, transparent 55%, #fff 100%);
-  }
-  .coll-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .coll-card.c1 .coll-cover{ background-color:var(--c1); }
-  .coll-card.c2 .coll-cover{ background-color:var(--c2); }
-  .coll-card.c3 .coll-cover{ background-color:var(--c3); }
-  .coll-numeral{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:26px; height:26px; border-radius:50%;
-    font-family:'Archivo', sans-serif; font-weight:800; font-size:0.82rem;
-    color:#fff; flex-shrink:0; margin-inline-end:8px;
-  }
-  .coll-card.c1 .coll-numeral{ background:var(--c1); }
-  .coll-card.c2 .coll-numeral{ background:var(--c2); }
-  .coll-card.c3 .coll-numeral{ background:var(--c3); }
-  .coll-kicker-row{ display:flex; align-items:center; margin-bottom:8px; }
+  .coll-card.c1 .coll-cover{ background:var(--c1); }
+  .coll-card.c2 .coll-cover{ background:var(--c2); }
+  .coll-card.c3 .coll-cover{ background:var(--c3); }
   .coll-body{ padding:22px 22px 26px; flex:1; display:flex; flex-direction:column; }
-  .coll-kicker{ font-size:0.76rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); }
+  .coll-kicker{ font-size:0.76rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
   body.show-fa .coll-kicker{ letter-spacing:0; }
-  .coll-langs{
-    font-size:0.72rem; font-weight:500; letter-spacing:0.04em; color:var(--gold);
-    margin:2px 0 10px; text-transform:uppercase;
-  }
-  body.show-fa .coll-langs{ letter-spacing:0; text-transform:none; }
-  .coll-credit{ font-size:0.86rem; color:var(--muted); font-style:italic; margin-top:10px !important; padding-top:10px; border-top:1px solid var(--border); }
-  body.show-fa .coll-credit{ font-style:normal; }
   .coll-body h3{ font-size:1.2rem; margin-bottom:10px; }
   .coll-body p{ font-size:0.94rem; color:var(--muted); margin:0 0 16px; flex:1; }
   .coll-link{ font-size:0.88rem; font-weight:600; color:var(--indigo); }
@@ -320,12 +230,6 @@
 
   /* ABOUT */
   .about-block{ display:grid; grid-template-columns:1fr; gap:40px; max-width:760px; }
-  .about-block > div{ position:relative; padding-inline-start:22px; }
-  .about-block > div::before{
-    content:""; position:absolute; inset-inline-start:0; top:4px; bottom:4px; width:3px;
-    background:linear-gradient(to bottom, var(--gold), transparent);
-    border-radius:2px;
-  }
   .about-block h3{ font-size:1.3rem; margin-bottom:14px; color:var(--indigo); }
   .about-block .prose p{ margin:0 0 1.05em; color:var(--ink); font-size:1rem; }
   .about-block .prose p:last-child{ margin-bottom:0; }
@@ -345,8 +249,6 @@
     transition:border-color 0.2s ease;
   }
   .episode:hover{ border-color:var(--indigo); }
-  .episode-group .episode:nth-child(2){ transition-delay:0.08s; }
-  .episode-group .episode:nth-child(3){ transition-delay:0.16s; }
   .ep-num{
     font-family:'Archivo', sans-serif; font-weight:800; font-size:1.1rem;
     color:#fff; width:34px; height:34px; border-radius:8px;
@@ -357,114 +259,13 @@
   html[lang="fa"] .episode-title, body.show-fa .episode-title{ font-family:'Vazirmatn', sans-serif; font-weight:700; }
   .episode-desc{ font-size:0.94rem; color:var(--muted); margin-bottom:12px; }
   .episode-controls{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  audio{ height:36px; max-width:280px; width:100%; }
   .dl-link{
     font-size:0.84rem; font-weight:600; color:#fff; background:var(--indigo);
     padding:7px 16px; border-radius:20px;
   }
   .dl-link:hover{ background:var(--indigo-deep); }
 
-  /* ALBUM WIDGET */
-  .album-widget{
-    border:1px solid var(--border); border-radius:var(--radius);
-    overflow:hidden; background:#fff;
-  }
-  .album-tabs{
-    display:flex; background:var(--bg-soft); border-bottom:1px solid var(--border);
-    overflow-x:auto;
-  }
-  .album-tab{
-    flex:1; min-width:140px; padding:16px 14px; text-align:center;
-    font-family:'Archivo', sans-serif; font-weight:700; font-size:0.88rem;
-    background:transparent; border:none; cursor:pointer; color:var(--muted);
-    white-space:nowrap; box-shadow:inset 0 -3px 0 transparent;
-    transition:color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-  html[lang="fa"] .album-tab, body.show-fa .album-tab{ font-family:'Vazirmatn', sans-serif; }
-  .album-tab:hover{ color:var(--ink); }
-  .album-tab.active{ color:var(--indigo); background:#fff; box-shadow:inset 0 -3px 0 var(--indigo); }
-
-  .album-cover-wrap{ width:100%; aspect-ratio:4/3; overflow:hidden; background:var(--bg-soft); }
-  .album-cover{ width:100%; height:100%; object-fit:cover; display:block; }
-
-  .album-player{
-    display:flex; align-items:center; gap:14px;
-    padding:16px 20px; background:var(--bg-soft); border-bottom:1px solid var(--border);
-  }
-  .ap-play{
-    flex-shrink:0; width:42px; height:42px; border-radius:50%;
-    background:var(--indigo); color:#fff; border:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:background 0.2s ease, transform 0.15s ease;
-    box-shadow:0 3px 10px rgba(35,8,90,0.25);
-  }
-  .ap-play:hover{ background:var(--indigo-deep); }
-  .ap-play .ic-pause{ display:none; }
-  .album-player.is-playing .ap-play .ic-play{ display:none; }
-  .album-player.is-playing .ap-play .ic-pause{ display:block; }
-  .ap-main{ flex:1; min-width:0; }
-  .ap-title{
-    font-family:'Archivo', sans-serif; font-weight:700; font-size:0.9rem;
-    color:var(--ink); margin-bottom:6px;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  html[lang="fa"] .ap-title, body.show-fa .ap-title{ font-family:'Vazirmatn', sans-serif; }
-  .ap-row{ display:flex; align-items:center; gap:10px; }
-  .ap-track{
-    position:relative; flex:1; height:5px; border-radius:4px; background:var(--border);
-    cursor:pointer; touch-action:none;
-  }
-  .ap-fill{
-    position:absolute; inset-inline-start:0; top:0; bottom:0; width:0%;
-    background:linear-gradient(90deg, var(--indigo), var(--gold)); border-radius:4px;
-  }
-  .ap-thumb{
-    position:absolute; top:50%; inset-inline-start:0%; width:12px; height:12px;
-    background:#fff; border:2px solid var(--indigo); border-radius:50%;
-    transform:translate(-50%, -50%); box-shadow:0 1px 4px rgba(0,0,0,0.2);
-  }
-  html[dir="rtl"] .ap-thumb{ transform:translate(50%, -50%); }
-  .ap-time{ font-size:0.74rem; color:var(--muted); flex-shrink:0; display:flex; gap:3px; font-variant-numeric:tabular-nums; direction:ltr; }
-  .ap-sep{ opacity:0.5; }
-  .ap-error{ display:none; font-size:0.76rem; color:#B3382C; margin-top:6px; }
-  .ap-error.show{ display:block; }
-
-  .track-list{ display:none; }
-  .track-list.active{ display:block; }
-  .track-row{
-    display:flex; align-items:center; gap:12px;
-    padding:13px 20px; border-bottom:1px solid var(--border);
-    cursor:pointer; transition:background 0.15s ease;
-  }
-  .track-row:last-child{ border-bottom:none; }
-  .track-row:hover{ background:var(--bg-soft); }
-  .track-row.is-active{ background:rgba(35,8,90,0.05); }
-  .track-num{
-    font-family:'Archivo', sans-serif; font-weight:800; font-size:0.82rem;
-    color:var(--muted); width:20px; flex-shrink:0;
-  }
-  .track-row.is-active .track-num{ color:var(--indigo); }
-  .track-playicon{
-    flex-shrink:0; width:26px; height:26px; border-radius:50%;
-    border:1.5px solid var(--border); background:transparent; color:var(--muted);
-    display:flex; align-items:center; justify-content:center; cursor:pointer;
-    transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-  .track-row:hover .track-playicon{ border-color:var(--indigo); color:var(--indigo); }
-  .track-row.is-active .track-playicon{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
-  .track-playicon .ic-pause{ display:none; }
-  .track-row.is-active.is-playing .track-playicon .ic-play{ display:none; }
-  .track-row.is-active.is-playing .track-playicon .ic-pause{ display:block; }
-  .track-title{
-    flex:1; min-width:0; font-size:0.92rem; font-weight:500; color:var(--ink);
-  }
-  .track-row.is-active .track-title{ color:var(--indigo); font-weight:600; }
-  .track-download{
-    flex-shrink:0; color:var(--muted); display:flex; align-items:center; justify-content:center;
-    width:28px; height:28px; border-radius:50%; transition:background 0.15s ease, color 0.15s ease;
-  }
-  .track-download:hover{ background:var(--border); color:var(--indigo); }
-
-  /* FOOTER */
   /* FOOTER */
   footer{ background:var(--indigo-deep); color:rgba(255,255,255,0.85); padding:48px 0 30px; }
   .footer-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:32px; margin-bottom:32px; }
@@ -505,91 +306,63 @@
 </header>
 
 <section class="hero reveal">
-  <div class="hero-media">
-    <picture>
-      <source media="(max-width:820px)" srcset="hero-banner-mobile.jpg">
-      <img src="hero-banner-wide.jpg" alt="Roham Saeedi | رهام سعیدی">
-    </picture>
-  </div>
   <div class="wrap inner">
-    <span class="tag tag-on-photo">
+    <span class="tag">
       <span class="lang-en">Podcast Platform</span>
-      <span class="lang-fa">پلتفرم پادکست</span>
+      <span class="lang-fa">پایگاه پادکست</span>
     </span>
     <h1>
       <span class="hline">
         <span class="lang-en">Every language carries a different way of seeing.</span>
-        <span class="lang-fa">هر زبان، دریچه‌ای‌ست نو به تماشای جهان</span>
+        <span class="lang-fa">فراتر از زبان سخن می‌گوییم؛</span>
       </span>
     </h1>
     <p class="lede">
       <span class="lang-en">This is where those ways meet: essays, conversations, and readings across Persian and English, made for those who read to grow, not merely to pass the time.</span>
-      <span class="lang-fa">اینجاست که شیوه‌های نگریستن به یکدیگر می‌رسند: جستارها، گفت‌وگوها و خوانش‌هایی به فارسی و انگلیسی؛ برای آنان که می‌خوانند تا رشد کنند، نه صرفاً برای گذران وقت.</span>
+      <span class="lang-fa">رهام سعیدی — آموزگار زبان انگلیسی، پژوهشگر ادبی، نویسنده و تولیدکننده پادکست؛ دانش آکادمیک را از رهگذر تولیدات صوتی دوزبانه و سه‌زبانه به گوش جان می‌رساند.</span>
     </p>
     <div class="cta-row">
       <a href="#episodes" class="cta-btn">
         <span class="lang-en">Begin listening</span>
-        <span class="lang-fa">آغاز شنیدن</span>
+        <span class="lang-fa">اکنون بشنوید</span>
       </a>
       <div class="wave-pulse" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
   </div>
+  <div class="hero-media">
+    <img src="roham-seal.jpg" alt="Roham Saeedi">
+  </div>
 </section>
 
 <div class="stats-bar reveal">
-  <div class="wrap">
-    <div class="stats-eyebrow">
-      <span class="lang-en">Three Podcast Collections</span>
-      <span class="lang-fa">سه مجموعه پادکست</span>
-    </div>
-    <div class="stats-row">
-      <div class="stat-coll sc1">
-        <div class="stat-coll-name">
-          <span class="lang-en">The Unseen Horizon</span>
-          <span class="lang-fa">افق نادیده</span>
-        </div>
-        <div class="stat-mini-num" data-target="2">0</div>
-        <div class="stat-coll-label">
-          <span class="lang-en">Episodes</span>
-          <span class="lang-fa">قسمت</span>
-        </div>
-      </div>
-      <div class="stat-coll sc2">
-        <div class="stat-coll-name">
-          <span class="lang-en">Ink and Immortality</span>
-          <span class="lang-fa">جوهر و جاودانگی</span>
-        </div>
-        <div class="stat-mini-num" data-target="2">0</div>
-        <div class="stat-coll-label">
-          <span class="lang-en">Episodes</span>
-          <span class="lang-fa">قسمت</span>
-        </div>
-      </div>
-      <div class="stat-coll sc3">
-        <div class="stat-coll-name">
-          <span class="lang-en">Living Heritage</span>
-          <span class="lang-fa">میراث زنده</span>
-        </div>
-        <div class="stat-mini-num" data-target="1">0</div>
-        <div class="stat-coll-label">
-          <span class="lang-en">Episode</span>
-          <span class="lang-fa">قسمت</span>
-        </div>
-      </div>
-    </div>
-    <div class="stats-total">
-      <div class="stat-num" data-target="5">0</div>
+  <div class="wrap inner">
+    <div>
+      <div class="stat-num" data-target="3">0</div>
       <div class="stat-label">
-        <span class="lang-en">All Podcasts</span>
-        <span class="lang-fa">تعداد کل پادکست‌ها</span>
+        <span class="lang-en">Podcast Collections</span>
+        <span class="lang-fa">مجموعه پادکست</span>
+      </div>
+    </div>
+    <div>
+      <div class="stat-num" data-target="2">0</div>
+      <div class="stat-label">
+        <span class="lang-en">Languages, with a third joining in</span>
+        <span class="lang-fa">زبان، به همراه زبانی سوم</span>
+      </div>
+    </div>
+    <div>
+      <div class="stat-num" data-target="9" data-suffix="+">0</div>
+      <div class="stat-label">
+        <span class="lang-en">Episodes and growing</span>
+        <span class="lang-fa">قسمت منتشرشده و در حال افزایش</span>
       </div>
     </div>
   </div>
 </div>
 
-<section id="collections" class="reveal" style="scroll-margin-top:80px;">
+<section id="collections" class="reveal">
   <div class="wrap">
     <div class="section-head">
       <span class="tag">
@@ -601,90 +374,69 @@
         <span class="lang-fa">مجموعه‌ها</span>
       </h2>
       <p>
-        <span class="lang-en">Each collection has its own voice, vision, and purpose.</span>
-        <span class="lang-fa">هر مجموعه، صدا، دیدگاه و هدف خاص خود را دارد.</span>
+        <span class="lang-en">Each collection has its own voice, language, and purpose.</span>
+        <span class="lang-fa">هر مجموعه صدا، زبان و هدف خود را دارد.</span>
       </p>
     </div>
     <div class="coll-grid">
-      <div class="coll-card c1 reveal">
-        <div class="coll-cover"><img src="unseen-horizon.jpg" alt="The Unseen Horizon | افق نادیده"></div>
+      <div class="coll-card c1">
+        <div class="coll-cover">I</div>
         <div class="coll-body">
-          <div class="coll-kicker-row">
-            <span class="coll-numeral">I</span>
-            <div class="coll-kicker">
-              <span class="lang-en">Monolingual | Persian or English</span>
-              <span class="lang-fa">تک‌زبانه | فارسی یا انگلیسی</span>
-            </div>
+          <div class="coll-kicker">
+            <span class="lang-en">Monolingual — Persian or English</span>
+            <span class="lang-fa">تک‌زبانه — فارسی یا انگلیسی</span>
           </div>
           <h3>
-            <span class="lang-en">The Unseen Horizon</span>
-            <span class="lang-fa">افق نادیده</span>
+            <span class="lang-en">Philosophical Reflections</span>
+            <span class="lang-fa">تأملات فلسفی</span>
           </h3>
           <p>
-            <span class="lang-en">Unseen Horizon is an anthology of independent reflections on the mysteries of existence. Through the meeting point of philosophy, literature, psychology, and the human imagination, each episode journeys beyond the visible world to explore life, death, identity, consciousness, memory, and the enduring search for meaning. It is a space for thoughtful minds; a quiet invitation to look beyond certainty and discover the unseen horizons of the human spirit.</span>
-            <span class="lang-fa">افق نادیده، مجموعه‌ای است از جستارهای مستقل پیرامون اسرار هستی. در تلاقی‌گاه فلسفه، ادبیات، روان‌شناسی و خیال بشری، هر قسمت، سفری است فراتر از جهان دیدنی‌ها؛ برای کاویدن زندگی، مرگ، هویت، آگاهی، حافظه و آن جست‌وجوی بی‌پایان برای یافتن معنا. اینجا، مأمنی است برای اندیشمندان؛ دعوتی است خاموش برای آنکه فراتر از یقین‌ها بنگریم و افق‌های نادیده‌ی جان آدمی را بازشناسیم.</span>
+            <span class="lang-en">Independent episodes on life, mortality, and the nature of the human being.</span>
+            <span class="lang-fa">قسمت‌های مستقل در باب زندگی، مرگ و ماهیت انسان.</span>
           </p>
-          <a class="coll-link" href="#episodes" data-tab="0">
+          <a class="coll-link" href="#ep-group-1">
             <span class="lang-en">View episodes →</span>
             <span class="lang-fa">مشاهده قسمت‌ها ←</span>
           </a>
         </div>
       </div>
-      <div class="coll-card c2 reveal">
-        <div class="coll-cover"><img src="ink-immortality.jpg" alt="Ink and Immortality | جوهر و جاودانگی"></div>
+      <div class="coll-card c2">
+        <div class="coll-cover">II</div>
         <div class="coll-body">
-          <div class="coll-kicker-row">
-            <span class="coll-numeral">II</span>
-            <div class="coll-kicker">
-              <span class="lang-en">Monolingual | English</span>
-              <span class="lang-fa">تک‌زبانه | انگلیسی</span>
-            </div>
+          <div class="coll-kicker">
+            <span class="lang-en">Monolingual English</span>
+            <span class="lang-fa">تک‌زبانه انگلیسی</span>
           </div>
           <h3>
             <span class="lang-en">Ink and Immortality</span>
             <span class="lang-fa">جوهر و جاودانگی</span>
           </h3>
           <p>
-            <span class="lang-en">Ink and Immortality is a documentary podcast series celebrating the enduring legacy of the world's greatest poets and writers. Through carefully crafted narratives, literary insight, and historical context, each episode explores the lives, works, ideas, and cultural impact of the voices that continue to shape human thought across generations. More than a journey through literary history, the series is a tribute to the timeless power of words and to the remarkable individuals who found immortality through the ink they left behind.</span>
-            <span class="lang-fa">جوهر و جاودانگی، مجموعه‌ی پادکستی مستند است که میراث ماندگار بزرگ‌ترین شاعران و نویسندگان جهان را پاس می‌دارد. این مجموعه از طریق روایت‌هایی دقیق، بینش ادبی و زمینه‌های تاریخی، در هر قسمت به بررسی زندگی، آثار، اندیشه‌ها و تأثیر فرهنگی صداهایی می‌پردازد که همچنان در گذر نسل‌ها، به اندیشه‌ی بشری شکل می‌دهند. این اثر، فراتر از سفری در تاریخ ادبیات، ادای احترامی است به قدرت بی‌زمان واژگان و به انسان‌های شگرفی که از طریق اثر جوهری که از خود به جا گذاشتند، به جاودانگی رسیدند.</span>
+            <span class="lang-en">On the prominent figures of English literary history, across two seasons.</span>
+            <span class="lang-fa">در باب شخصیت‌های برجسته تاریخ ادبیات انگلیسی، در دو فصل.</span>
           </p>
-          <p class="coll-credit">
-            <span class="lang-en">The project is developed in collaboration with the English Language and Literature Scientific Association, reflecting a shared commitment to promoting literary appreciation and lifelong learning.</span>
-            <span class="lang-fa">این پروژه با همکاری انجمن علمی زبان و ادبیات انگلیسی توسعه یافته است که نشان‌دهنده‌ی تعهدی مشترک برای ترویج قدرشناسی ادبی و یادگیری مادام‌العمر است.</span>
-          </p>
-          <a class="coll-link" href="#episodes" data-tab="1">
+          <a class="coll-link" href="#ep-group-2">
             <span class="lang-en">View episodes →</span>
             <span class="lang-fa">مشاهده قسمت‌ها ←</span>
           </a>
         </div>
       </div>
-      <div class="coll-card c3 reveal">
-        <div class="coll-cover"><img src="living-heritage.jpg" alt="Living Heritage | میراث زنده"></div>
+      <div class="coll-card c3">
+        <div class="coll-cover">III</div>
         <div class="coll-body">
-          <div class="coll-kicker-row">
-            <span class="coll-numeral">III</span>
-            <div class="coll-kicker">
-              <span class="lang-en">Bilingual &amp; Trilingual</span>
-              <span class="lang-fa">دوزبانه و سه‌زبانه</span>
-            </div>
-          </div>
-          <div class="coll-langs">
-            <span class="lang-en">Persian | English | French | Arabic</span>
-            <span class="lang-fa">فارسی | انگلیسی | فرانسه | عربی</span>
+          <div class="coll-kicker">
+            <span class="lang-en">Bilingual &amp; Trilingual</span>
+            <span class="lang-fa">دوزبانه و سه‌زبانه</span>
           </div>
           <h3>
-            <span class="lang-en">Living Heritage</span>
-            <span class="lang-fa">میراث زنده</span>
+            <span class="lang-en">Islamic World Studies</span>
+            <span class="lang-fa">مطالعات جهان اسلام</span>
           </h3>
           <p>
-            <span class="lang-en">Living Heritage is a documentary podcast series exploring the rich cultural, scientific, and architectural legacy of the Islamic world. Through immersive storytelling and multilingual narratives, each episode uncovers the lives of influential scholars, the beauty of remarkable monuments, and the enduring traditions that have shaped civilizations across centuries. More than a historical journey, the series reveals a living heritage that continues to inspire the present and illuminate the future.</span>
-            <span class="lang-fa">میراث زنده، مجموعه‌ی پادکستی مستند است که به کاوش در میراث غنی فرهنگی، علمی و معماری جهان اسلام می‌پردازد. این مجموعه از طریق روایت‌هایی فراگیر و داستان‌سرایی‌های چندزبانه، در هر قسمت از زندگی دانشمندان اثرگذار، زیبایی بناهای شگفت‌انگیز و سنت‌های ماندگاری پرده برمی‌دارد که تمدن‌ها را در طول قرن‌ها شکل داده‌اند. این اثر، فراتر از یک سفر تاریخی، میراثی زنده را آشکار می‌کند که همچنان الهام‌بخشِ امروز و روشنگرِ آینده است.</span>
+            <span class="lang-en">Educational programs produced for the Cultural Center for Islamic World Studies.</span>
+            <span class="lang-fa">برنامه‌های آموزشی تولیدشده برای کانون فرهنگی مطالعات جهان اسلام.</span>
           </p>
-          <p class="coll-credit">
-            <span class="lang-en">The project is developed in collaboration with the Cultural Center of Islamic World Studies, reflecting a shared commitment to preserving, promoting, and celebrating the intellectual and cultural heritage of the Islamic world.</span>
-            <span class="lang-fa">این پروژه با همکاری کانون فرهنگی مطالعات جهان اسلام توسعه یافته است که نشان‌دهنده‌ی تعهدی مشترک برای حفظ، ترویج و تکریم میراث فکری و فرهنگی جهان اسلام است.</span>
-          </p>
-          <a class="coll-link" href="#episodes" data-tab="2">
+          <a class="coll-link" href="#ep-group-4">
             <span class="lang-en">View episodes →</span>
             <span class="lang-fa">مشاهده قسمت‌ها ←</span>
           </a>
@@ -694,38 +446,34 @@
   </div>
 </section>
 
-<section id="about-platform" class="soft reveal" style="scroll-margin-top:80px;">
+<section id="about-platform" class="soft reveal">
   <div class="wrap about-block">
     <div>
       <span class="tag">
         <span class="lang-en">About the Platform</span>
-        <span class="lang-fa">در باب این پلتفرم</span>
+        <span class="lang-fa">در باب این پایگاه</span>
       </span>
       <h3>
-        <span class="lang-en">A Home for Thoughtful Listening</span>
+        <span class="lang-en">A home for thoughtful listening</span>
         <span class="lang-fa">ماوایی برای شنود اندیشمندانه</span>
       </h3>
       <div class="prose">
         <div class="lang-en">
           <p>Welcome to a home for thoughtful listening, meaningful learning, and cultural exploration.</p>
-          <p>This platform brings together a growing collection of professionally produced podcast series created to make knowledge, ideas, and stories more accessible across languages and cultures. Through monolingual, bilingual, and trilingual formats, the platform explores a diverse range of subjects, including philosophy, literature, literary criticism, creative expression, history, cultural heritage, education, and the intellectual traditions that have shaped human civilizations.</p>
-          <p>Each collection has its own voice, vision, and purpose. From reflecting on the fundamental questions of human existence, to exploring the lives and works of influential literary figures, to discovering the cultural, architectural, and scientific heritage of the Islamic world, every series offers a unique journey of learning and discovery.</p>
-          <p>Every episode is carefully researched, thoughtfully written, and professionally produced with the aim of combining academic integrity with engaging storytelling. By bringing together scholarship, creativity, and the art of narration, this platform seeks to create a meaningful space where ideas are shared, cultures meet, and knowledge continues to travel beyond boundaries.</p>
-          <p>More than a podcast archive, this platform is a meeting place for curious minds; a space where languages, histories, and perspectives come together through the enduring power of voice.</p>
+          <p>This platform brings together a growing collection of professionally produced podcasts in monolingual, bilingual, and trilingual formats, designed to make knowledge more accessible across languages and cultures. The programs cover a wide range of subjects, including English language education, English literature, world literature, literary criticism, creative writing, history, philosophy, culture, and cultural heritage.</p>
+          <p>Each series is carefully researched and produced with the goal of combining academic integrity with engaging storytelling. More than a podcast archive, this platform serves as a meeting place where languages, ideas, and cultures come together through the power of voice.</p>
         </div>
         <div class="lang-fa">
-          <p>خوش آمدید به ماوایی برای شنودِ اندیشمندانه، آموختنِ ژرف و جست‌وجو در گستره‌ی فرهنگ.</p>
-          <p>این پایگاه، مجموعه‌ای رو به فزونی از پادکست‌های حرفه‌ای را گرد هم آورده است تا دانش، ایده‌ها و داستان‌ها را در فراخنای زبان‌ها و فرهنگ‌ها، دست‌یافتنی‌تر سازد. این پلتفرم در قالب‌های تک‌زبانه، دوزبانه و سه‌زبانه، به کاوش در قلمروهای گوناگونی می‌پردازد؛ از فلسفه، ادبیات و نقد ادبی گرفته تا تجلیِ خلاقانه، تاریخ، میراث فرهنگی، آموزش و سنت‌های فکری که تمدن‌های بشری را شکل داده‌اند.</p>
-          <p>هر مجموعه، آوایی، نگاهی و غایتی در خود نهان دارد. از تأمل در پرسش‌های بنیادینِ هستیِ انسان گرفته تا بررسی زندگی و آثارِ چهره‌های اثرگذارِ ادبی، و از کشفِ میراثِ فرهنگی، معماری و علمی جهان اسلام تا تجربه‌ی سفری منحصربه‌فرد در مسیرِ یادگیری و کشف.</p>
-          <p>هر قسمت با پژوهشی دقیق، نگارشی اندیشمندانه و تولیدی حرفه‌ای، با هدفِ پیوند میان اصالتِ آکادمیک و روایت‌گریِ گیرا تدوین شده است. این پایگاه با درهم‌آمیختنِ دانش، خلاقیت و هنرِ روایتگری، در پیِ ایجاد فضایی معنادار است؛ فضایی که در آن ایده‌ها به اشتراک گذاشته می‌شوند، فرهنگ‌ها به هم می‌رسند و دانش، فراتر از مرزها به سفر ادامه می‌دهد.</p>
-          <p>این پایگاه، بیش از آن‌که آرشیوی از پادکست باشد، میعادگاهی است برای ذهن‌های کنجکاو؛ ماوایی که در آن زبان‌ها، تاریخ‌ها و دیدگاه‌ها، به مددِ قدرتِ ماندگارِ صدا، به هم می‌رسند.</p>
+          <p>خوش آمدید به ماوایی برای شنود اندیشمندانه، آموختن ژرف و جست‌وجو در گستره فرهنگ.</p>
+          <p>این پایگاه، مجموعه‌ای رو به فزونی از پادکست‌های حرفه‌ای را در قالب‌های تک‌زبانه، دوزبانه و سه‌زبانه گرد هم آورده است تا دانش را در فراخنای زبان‌ها و فرهنگ‌ها، دست‌یافتنی‌تر سازد. برنامه‌های ارائه‌شده، طیف وسیعی از دانش‌پژوهی را در بر می‌گیرد؛ از آموزش زبان انگلیسی، ادبیات انگلیسی و ادبیات جهان گرفته تا نقد ادبی، نویسندگی خلاق، تاریخ، فلسفه، فرهنگ و میراث فرهنگی.</p>
+          <p>هر مجموعه با پژوهشی دقیق و با هدف پیوند میان اصالت آکادمیک و روایت‌گری گیرا، تدوین و تولید شده است. این پایگاه، بیش از آن‌که آرشیوی از پادکست باشد، میعادگاهی است که در آن، زبان‌ها، ایده‌ها و فرهنگ‌ها، به مدد جادوی صدا، به هم می‌رسند.</p>
         </div>
       </div>
     </div>
     <div id="about-author">
       <span class="tag">
-        <span class="lang-en">About the Creator</span>
-        <span class="lang-fa">درباره‌ی پدیدآورنده</span>
+        <span class="lang-en">About the Author</span>
+        <span class="lang-fa">در باب نویسنده</span>
       </span>
       <h3>
         <span class="lang-en">Roham Saeedi</span>
@@ -733,21 +481,21 @@
       </h3>
       <div class="prose">
         <div class="lang-en">
-          <p>Roham Saeedi is an English language educator, literary researcher, writer, and podcast producer whose work explores the connection between language, literature, education, and culture. Through his academic background and creative projects, he focuses on transforming complex ideas into accessible and engaging narratives for a wider audience.</p>
-          <p>His podcast portfolio includes monolingual, bilingual, and trilingual series covering English language education, English and world literature, literary criticism, philosophy, cultural history, and the heritage of civilizations. Each project reflects a commitment to thoughtful research, meaningful storytelling, and the belief that knowledge becomes more powerful when it can be shared beyond academic boundaries.</p>
-          <p>Alongside podcast production, his work includes educational content development, curriculum design, literary projects, and participation in cultural and academic initiatives. Through the intersection of scholarship, creativity, and voice, he continues to create platforms where languages, ideas, and cultures meet.</p>
+          <p>Roham Saeedi is an English language educator, literary scholar, writer, and podcast producer. His work focuses on the intersection of language, literature, education, and culture, with an emphasis on making academic knowledge accessible through high-quality audio productions.</p>
+          <p>His podcast portfolio includes monolingual, bilingual, and trilingual series exploring English language learning, English and world literature, literary criticism, creative writing, philosophy, history, and cultural heritage.</p>
+          <p>In addition to podcasting, his academic and educational work includes curriculum development, instructional content creation, and participation in cultural and educational initiatives.</p>
         </div>
         <div class="lang-fa">
-          <p>رهام سعیدی، مدرسِ زبانِ انگلیسی، پژوهشگرِ ادبیات، نویسنده و پدیدآورنده‌ی پادکست است که در آثارِ خود، به کاوش در پیوند میانِ زبان، ادبیات، آموزش و فرهنگ می‌پردازد. او با تکیه بر پیشینه‌ی آکادمیک و پروژه‌های خلاقانه‌ی خویش، بر تبدیلِ اندیشه‌های پیچیده به روایت‌هایی دسترس‌پذیر و گیرا برای طیفِ گسترده‌ای از شنوندگان تمرکز دارد.</p>
-          <p>مجموعه‌ی پادکست‌های او شاملِ مجموعه‌های تک‌زبانه، دوزبانه و سه‌زبانه است که قلمروهایی چون آموزشِ زبانِ انگلیسی، ادبیاتِ انگلیسی و جهان، نقدِ ادبی، فلسفه، تاریخِ فرهنگی و میراثِ تمدن‌ها را در بر می‌گیرد. هر پروژه، بازتابی از تعهدِ او به پژوهشِ ژرف، روایت‌گریِ معنادار و این باور است که دانش، زمانی قدرتمندتر می‌شود که بتوان آن را فراتر از مرزهای آکادمیک به اشتراک گذاشت.</p>
-          <p>فعالیت‌های او در کنارِ تولیدِ پادکست، شاملِ تدوینِ محتوای آموزشی، طراحیِ برنامه‌های درسی، پروژه‌های ادبی و مشارکت در ابتکاراتِ فرهنگی و دانشگاهی است. او با پیوند دادنِ پژوهش، خلاقیت و هنرِ صدا، همچنان در پیِ خلقِ ماواهایی است که در آن، زبان‌ها، ایده‌ها و فرهنگ‌ها به هم می‌رسند.</p>
+          <p>رهام سعیدی، آموزگار زبان انگلیسی، پژوهشگر ادبی، نویسنده و تولیدکننده پادکست است. کانون فعالیت او بر تلاقی زبان، ادبیات، آموزش و فرهنگ متمرکز است و در پی آن است که دانش آکادمیک را از رهگذر تولیدات صوتی فاخر، به عرصه دسترس همگان درآورد.</p>
+          <p>کارنامه پادکستی او شامل مجموعه‌های تک‌زبانه، دوزبانه و سه‌زبانه است که به کاوش در قلمروهای آموزش زبان انگلیسی، ادبیات انگلیسی و جهان، نقد ادبی، نویسندگی خلاق، فلسفه، تاریخ و میراث فرهنگی می‌پردازد.</p>
+          <p>افزون بر پادکست، فعالیت‌های علمی و آموزشی او شامل تدوین برنامه‌های درسی، تولید محتوای آموزشی و مشارکت در کنش‌های فرهنگی و تربیتی است.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="episodes" class="reveal" style="scroll-margin-top:80px;">
+<section id="episodes" class="reveal">
   <div class="wrap">
     <div class="section-head">
       <span class="tag">
@@ -760,125 +508,198 @@
       </h2>
     </div>
 
-    <div class="album-widget">
-      <div class="album-tabs">
-        <button class="album-tab active" type="button" data-cover="unseen-horizon.jpg" data-list="list-horizon">
-          <span class="lang-en">The Unseen Horizon</span>
-          <span class="lang-fa">افق نادیده</span>
-        </button>
-        <button class="album-tab" type="button" data-cover="ink-immortality.jpg" data-list="list-immortality">
-          <span class="lang-en">Ink and Immortality</span>
-          <span class="lang-fa">جوهر و جاودانگی</span>
-        </button>
-        <button class="album-tab" type="button" data-cover="living-heritage.jpg" data-list="list-heritage">
-          <span class="lang-en">Living Heritage</span>
-          <span class="lang-fa">میراث زنده</span>
-        </button>
+    <div class="episode-group" id="ep-group-1">
+      <div class="eg-head">
+        <span class="eg-dot" style="background:var(--c1);"></span>
+        <h3>
+          <span class="lang-en">I · Philosophical Reflections</span>
+          <span class="lang-fa">فصل یکم · تأملات فلسفی</span>
+        </h3>
       </div>
-
-      <div class="album-cover-wrap">
-        <img class="album-cover" id="albumCover" src="unseen-horizon.jpg" alt="">
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">01</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">Another Autumn</span>
+            <span class="lang-fa">خزانی دگر</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep01.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep01.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
+        </div>
       </div>
-
-      <div class="album-player">
-        <button class="ap-play" id="apPlay" type="button" aria-label="Play">
-          <svg class="ic-play" viewBox="0 0 24 24" width="15" height="15"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-          <svg class="ic-pause" viewBox="0 0 24 24" width="15" height="15" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-        </button>
-        <div class="ap-main">
-          <div class="ap-title" id="apTitle">
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">02</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">Before We Notice</span>
+            <span class="lang-fa">پیش از آن‌که دریابیم</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep02.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep02.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">03</div>
+        <div class="episode-body">
+          <div class="episode-title">
             <span class="lang-en">Train of Memories</span>
             <span class="lang-fa">قطار خاطرات</span>
           </div>
-          <div class="ap-row">
-            <div class="ap-track" id="apTrack">
-              <div class="ap-fill" id="apFill"></div>
-              <div class="ap-thumb" id="apThumb"></div>
-            </div>
-            <div class="ap-time"><span id="apCur">0:00</span><span class="ap-sep">/</span><span id="apDur">--:--</span></div>
+          <div class="episode-desc">
+            <span class="lang-en">Yet without an absence, there are no memories; and without memories, it is as though nothing exists at all.</span>
+            <span class="lang-fa">اما، جای خالی که نباشد، خاطرات هم نیستند؛ خاطرات که نباشند، اصلا انگار هیچ چیز نیست.</span>
           </div>
-          <div class="ap-error" id="apError"></div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep03.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep03.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
         </div>
       </div>
-
-      <audio id="albumAudio" preload="none"></audio>
-
-      <div class="track-list active" id="list-horizon">
-        <div class="track-row is-active" data-src="audio/philosophy-ep01.mp3">
-          <span class="track-num">01</span>
-          <button class="track-playicon" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <span class="track-title">
-            <span class="lang-en">Train of Memories</span>
-            <span class="lang-fa">قطار خاطرات</span>
-          </span>
-          <a class="track-download" href="audio/philosophy-ep01.mp3" download aria-label="Download">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
-          </a>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">04</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">A Comma, Not a Full Stop</span>
+            <span class="lang-fa">ویرگول، نه نقطه</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep04.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep04.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
         </div>
-        <div class="track-row" data-src="audio/philosophy-ep02.mp3">
-          <span class="track-num">02</span>
-          <button class="track-playicon" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <span class="track-title">
+      </div>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">05</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">Do not grow accustomed, O mortal</span>
+            <span class="lang-fa">عادت نکن، آدمیزاد</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep05.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep05.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c1);">06</div>
+        <div class="episode-body">
+          <div class="episode-title">
             <span class="lang-en">A Piece of Peace</span>
-            <span class="lang-fa">قطعه‌ای از آرامش</span>
-          </span>
-          <a class="track-download" href="audio/philosophy-ep02.mp3" download aria-label="Download">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
-          </a>
+            <span class="lang-fa">تکه‌ای آرامش</span>
+          </div>
+          <div class="episode-desc">
+            <span class="lang-en">This life may be a brief chapter. But it is not the final page.</span>
+            <span class="lang-fa">این زندگی شاید فصلی کوتاه باشد؛ اما صفحه‌ی پایانی نیست.</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/philosophy-ep06.mp3"></audio>
+            <a class="dl-link" href="audio/philosophy-ep06.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="track-list" id="list-immortality">
-        <div class="track-row" data-src="audio/immortality-s1-ep01.mp3">
-          <span class="track-num">01</span>
-          <button class="track-playicon" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <span class="track-title">
-            <span class="lang-en">S1 &middot; Episode I &mdash; William Shakespeare</span>
-            <span class="lang-fa">فصل ۱ · قسمت اول — ویلیام شکسپیر</span>
-          </span>
-          <a class="track-download" href="audio/immortality-s1-ep01.mp3" download aria-label="Download">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
-          </a>
-        </div>
-        <div class="track-row" data-src="audio/immortality-s2-ep01.mp3">
-          <span class="track-num">02</span>
-          <button class="track-playicon" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <span class="track-title">
-            <span class="lang-en">S2 &middot; Episode I &mdash; Daniel Defoe</span>
-            <span class="lang-fa">فصل ۲ · قسمت اول — دنیل دفو</span>
-          </span>
-          <a class="track-download" href="audio/immortality-s2-ep01.mp3" download aria-label="Download">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
-          </a>
+    <div class="episode-group" id="ep-group-2">
+      <div class="eg-head">
+        <span class="eg-dot" style="background:var(--c2);"></span>
+        <h3>
+          <span class="lang-en">II · Ink and Immortality — Season 1: The Tale of Immortality</span>
+          <span class="lang-fa">فصل دوم · جوهر و جاودانگی — فصل نخست: روایت جاودانگی</span>
+        </h3>
+      </div>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c2);">01</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">Episode I — William Shakespeare</span>
+            <span class="lang-fa">قسمت اول — ویلیام شکسپیر</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/immortality-s1-ep01.mp3"></audio>
+            <a class="dl-link" href="audio/immortality-s1-ep01.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="track-list" id="list-heritage">
-        <div class="track-row" data-src="audio/islamic-studies-ep01.mp3">
-          <span class="track-num">01</span>
-          <button class="track-playicon" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <span class="track-title">
+    <div class="episode-group" id="ep-group-3">
+      <div class="eg-head">
+        <span class="eg-dot" style="background:var(--c2);"></span>
+        <h3>
+          <span class="lang-en">II · Ink and Immortality — Season 2: Echoes of Imagination</span>
+          <span class="lang-fa">فصل دوم · جوهر و جاودانگی — فصل دوم: پژواک‌های خیال</span>
+        </h3>
+      </div>
+      <div class="eg-note">
+        <span class="lang-en">One episode currently available — more to come.</span>
+        <span class="lang-fa">یک قسمت در حال حاضر منتشر شده — قسمت‌های بیشتر به‌زودی.</span>
+      </div>
+      <div class="episode" style="margin-top:12px;">
+        <div class="ep-num" style="background:var(--c2);">01</div>
+        <div class="episode-body">
+          <div class="episode-title">
+            <span class="lang-en">Episode I — Daniel Defoe</span>
+            <span class="lang-fa">قسمت اول — دنیل دفو</span>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/immortality-s2-ep01.mp3"></audio>
+            <a class="dl-link" href="audio/immortality-s2-ep01.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="episode-group" id="ep-group-4">
+      <div class="eg-head">
+        <span class="eg-dot" style="background:var(--c3);"></span>
+        <h3>
+          <span class="lang-en">III · Islamic World Studies</span>
+          <span class="lang-fa">فصل سوم · مطالعات جهان اسلام</span>
+        </h3>
+      </div>
+      <div class="episode">
+        <div class="ep-num" style="background:var(--c3);">01</div>
+        <div class="episode-body">
+          <div class="episode-title">
             <span class="lang-en">Al-Khwarizmi</span>
             <span class="lang-fa">خوارزمی</span>
-          </span>
-          <a class="track-download" href="audio/islamic-studies-ep01.mp3" download aria-label="Download">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
-          </a>
+          </div>
+          <div class="episode-controls">
+            <audio controls preload="none" src="audio/islamic-studies-ep01.mp3"></audio>
+            <a class="dl-link" href="audio/islamic-studies-ep01.mp3" download>
+              <span class="lang-en">Download</span>
+              <span class="lang-fa">دریافت</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -926,187 +747,6 @@
     toggle.addEventListener('click', function(){
       setLang(!body.classList.contains('show-fa'));
     });
-
-    // transparent-to-solid nav on scroll
-    var navEl = document.querySelector('.site-nav');
-    function checkNavScroll(){
-      if (window.scrollY > 80){ navEl.classList.add('scrolled'); }
-      else { navEl.classList.remove('scrolled'); }
-    }
-    window.addEventListener('scroll', checkNavScroll, { passive:true });
-    checkNavScroll();
-
-    // ===== ALBUM WIDGET =====
-    function formatTime(sec){
-      if (!isFinite(sec) || isNaN(sec)) return '--:--';
-      var m = Math.floor(sec / 60);
-      var s = Math.floor(sec % 60);
-      return m + ':' + (s < 10 ? '0' : '') + s;
-    }
-
-    var albumAudio = document.getElementById('albumAudio');
-    var albumCover = document.getElementById('albumCover');
-    var apPlayer = document.querySelector('.album-player');
-    var apPlay = document.getElementById('apPlay');
-    var apTitle = document.getElementById('apTitle');
-    var apTrack = document.getElementById('apTrack');
-    var apFill = document.getElementById('apFill');
-    var apThumb = document.getElementById('apThumb');
-    var apCur = document.getElementById('apCur');
-    var apDur = document.getElementById('apDur');
-    var apDragging = false;
-    var activeTrackRow = null;
-
-    function setApProgress(pct){
-      apFill.style.width = pct + '%';
-      apThumb.style.insetInlineStart = pct + '%';
-    }
-
-    var apErrorEl = document.getElementById('apError');
-    function showPlayError(label){
-      apErrorEl.textContent = label;
-      apErrorEl.classList.add('show');
-    }
-    function clearPlayError(){
-      apErrorEl.classList.remove('show');
-      apErrorEl.textContent = '';
-    }
-    function attemptPlay(){
-      var p = albumAudio.play();
-      if (p && typeof p.catch === 'function'){
-        p.then(clearPlayError).catch(function(err){
-          showPlayError('Playback failed: ' + (err && err.name ? err.name : err) + ' — src: ' + albumAudio.currentSrc);
-        });
-      }
-    }
-
-    function loadTrack(row, autoplay){
-      if (activeTrackRow){ activeTrackRow.classList.remove('is-active', 'is-playing'); }
-      activeTrackRow = row;
-      row.classList.add('is-active');
-      clearPlayError();
-      var src = row.getAttribute('data-src');
-      var titleHtml = row.querySelector('.track-title').innerHTML;
-      apTitle.innerHTML = titleHtml;
-      albumAudio.src = src;
-      albumAudio.load();
-      setApProgress(0);
-      apCur.textContent = '0:00';
-      apDur.textContent = '--:--';
-      if (autoplay){ attemptPlay(); }
-    }
-
-    albumAudio.addEventListener('error', function(){
-      var code = albumAudio.error ? albumAudio.error.code : 'unknown';
-      var names = {1:'ABORTED', 2:'NETWORK', 3:'DECODE', 4:'SRC_NOT_SUPPORTED'};
-      showPlayError('Audio error ' + code + ' (' + (names[code] || 'unknown') + ') — src: ' + albumAudio.currentSrc);
-    });
-
-    document.querySelectorAll('.track-row').forEach(function(row){
-      function playThis(){
-        if (activeTrackRow === row){
-          if (albumAudio.paused){ attemptPlay(); } else { albumAudio.pause(); }
-          return;
-        }
-        loadTrack(row, true);
-      }
-      row.querySelector('.track-playicon').addEventListener('click', function(e){
-        e.stopPropagation();
-        playThis();
-      });
-      row.addEventListener('click', playThis);
-      row.querySelector('.track-download').addEventListener('click', function(e){ e.stopPropagation(); });
-    });
-
-    albumAudio.addEventListener('play', function(){
-      apPlayer.classList.add('is-playing');
-      if (activeTrackRow){ activeTrackRow.classList.add('is-playing'); }
-    });
-    albumAudio.addEventListener('pause', function(){
-      apPlayer.classList.remove('is-playing');
-      if (activeTrackRow){ activeTrackRow.classList.remove('is-playing'); }
-    });
-    albumAudio.addEventListener('ended', function(){
-      apPlayer.classList.remove('is-playing');
-      if (activeTrackRow){ activeTrackRow.classList.remove('is-playing'); }
-      setApProgress(0);
-      apCur.textContent = '0:00';
-    });
-    albumAudio.addEventListener('loadedmetadata', function(){
-      apDur.textContent = formatTime(albumAudio.duration);
-    });
-    albumAudio.addEventListener('timeupdate', function(){
-      if (apDragging) return;
-      apCur.textContent = formatTime(albumAudio.currentTime);
-      if (albumAudio.duration && isFinite(albumAudio.duration)){ setApProgress((albumAudio.currentTime / albumAudio.duration) * 100); }
-    });
-
-    apPlay.addEventListener('click', function(){
-      if (!activeTrackRow){
-        var first = document.querySelector('.track-list.active .track-row');
-        if (first){ loadTrack(first, true); }
-        return;
-      }
-      if (albumAudio.paused){ attemptPlay(); } else { albumAudio.pause(); }
-    });
-
-    function apRatioFromPoint(clientX){
-      var rect = apTrack.getBoundingClientRect();
-      var ratio = (clientX - rect.left) / rect.width;
-      if (htmlEl.getAttribute('dir') === 'rtl'){ ratio = 1 - ratio; }
-      return Math.min(1, Math.max(0, ratio));
-    }
-    apTrack.addEventListener('pointerdown', function(e){
-      if (!albumAudio.duration || !isFinite(albumAudio.duration)) return;
-      apDragging = true;
-      apTrack.setPointerCapture(e.pointerId);
-      var ratio = apRatioFromPoint(e.clientX);
-      setApProgress(ratio * 100);
-      apCur.textContent = formatTime(ratio * albumAudio.duration);
-    });
-    apTrack.addEventListener('pointermove', function(e){
-      if (!apDragging) return;
-      var ratio = apRatioFromPoint(e.clientX);
-      setApProgress(ratio * 100);
-      apCur.textContent = formatTime(ratio * albumAudio.duration);
-    });
-    apTrack.addEventListener('pointerup', function(e){
-      if (!apDragging) return;
-      apDragging = false;
-      var ratio = apRatioFromPoint(e.clientX);
-      if (albumAudio.duration && isFinite(albumAudio.duration)){ albumAudio.currentTime = ratio * albumAudio.duration; }
-    });
-    apTrack.addEventListener('pointercancel', function(){ apDragging = false; });
-    apTrack.addEventListener('click', function(e){
-      if (!albumAudio.duration || !isFinite(albumAudio.duration)) return;
-      var ratio = apRatioFromPoint(e.clientX);
-      albumAudio.currentTime = ratio * albumAudio.duration;
-      setApProgress(ratio * 100);
-      apCur.textContent = formatTime(ratio * albumAudio.duration);
-    });
-
-    var albumTabs = document.querySelectorAll('.album-tab');
-    function activateTab(idx){
-      albumTabs.forEach(function(t, i){ t.classList.toggle('active', i === idx); });
-      var tab = albumTabs[idx];
-      albumCover.src = tab.getAttribute('data-cover');
-      document.querySelectorAll('.track-list').forEach(function(list){
-        list.classList.toggle('active', list.id === tab.getAttribute('data-list'));
-      });
-      if (activeTrackRow && !activeTrackRow.closest('.track-list').classList.contains('active')){
-        albumAudio.pause();
-      }
-    }
-    albumTabs.forEach(function(tab, idx){
-      tab.addEventListener('click', function(){ activateTab(idx); });
-    });
-
-    document.querySelectorAll('.coll-link[data-tab]').forEach(function(link){
-      link.addEventListener('click', function(){
-        activateTab(parseInt(link.getAttribute('data-tab'), 10));
-      });
-    });
-
     if ('IntersectionObserver' in window){
       var obs = new IntersectionObserver(function(entries){
         entries.forEach(function(e){
@@ -1123,7 +763,7 @@
     function countUp(){
       if (counted) return;
       counted = true;
-      document.querySelectorAll('.stat-num, .stat-mini-num').forEach(function(el){
+      document.querySelectorAll('.stat-num').forEach(function(el){
         var target = parseInt(el.getAttribute('data-target'), 10) || 0;
         var suffix = el.getAttribute('data-suffix') || '';
         var start = null;
